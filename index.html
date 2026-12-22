@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101d32">
+    <title>MPS Feedback Portal | Central London Network</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="topbar-inner">
+        <div class="brand">
+            <div class="brand-mark">MPS</div>
+            <div>
+                <strong>METROPOLITAN POLICE</strong>
+                <span>CENTRAL LONDON NETWORK</span>
+            </div>
+        </div>
+        <span class="portal-label">FEEDBACK PORTAL</span>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="hero-image">
+            <img
+                src="assets/metropolitan-police-banner.webp"
+                alt="Metropolitan Police banner"
+            >
+        </div>
+        <div class="hero-content">
+            <span class="eyebrow">CENTRAL LONDON NETWORK</span>
+            <h1>Your feedback<br>makes a difference.</h1>
+            <p>
+                Help us improve our roleplay community by sharing your
+                experiences, suggestions and concerns with MPS management.
+            </p>
+            <a href="#feedback-form" class="hero-button">Submit feedback <span>→</span></a>
+        </div>
+    </section>
+
+    <section class="intro">
+        <div>
+            <span class="section-tag">MPS COMMUNITY SERVICES</span>
+            <h2>Feedback &amp; Complaints</h2>
+            <p>
+                This portal allows members of the Central London Network
+                community to submit feedback for management review.
+                All submissions should be respectful and provide as much
+                relevant information as possible.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <div class="info-icon">i</div>
+            <div>
+                <strong>Before submitting</strong>
+                <p>
+                    Please provide accurate information. Complaints and
+                    misconduct reports should include relevant context.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="form-section" id="feedback-form">
+        <div class="form-heading">
+            <div>
+                <span class="section-tag">ONLINE SUBMISSION</span>
+                <h2>Submit a response</h2>
+                <p>Complete the details below to send your feedback to management.</p>
+            </div>
+            <span class="secure-label">● FORM PORTAL</span>
+        </div>
+
+        <form id="feedbackForm">
+
+            <div class="form-grid">
+                <div class="field">
+                    <label for="name">Name / Callsign <span>*</span></label>
+                    <input
+                        type="text"
+                        id="name"
+                        name="Name / Callsign"
+                        placeholder="Your name or callsign"
+                        maxlength="100"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="email">Email address <span>*</span></label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="Email Address"
+                        placeholder="you@example.com"
+                        maxlength="150"
+                        required
+                    >
+                </div>
+
+                <div class="field full-width">
+                    <label for="category">Feedback category <span>*</span></label>
+                    <select id="category" name="Feedback Category" required>
+                        <option value="">Choose a category</option>
+                        <option>General MPS Feedback</option>
+                        <option>Officer Compliment</option>
+                        <option>Officer Complaint</option>
+                        <option>Misconduct Report</option>
+                        <option>Department Feedback</option>
+                        <option>Training Feedback</option>
+                        <option>Management Feedback</option>
+                        <option>Operational Feedback</option>
+                        <option>Suggestions for Improvement</option>
+                    </select>
+                </div>
+
+                <div class="field full-width">
+                    <label for="subject">Subject <span>*</span></label>
+                    <input
+                        type="text"
+                        id="subject"
+                        name="Subject"
+                        placeholder="Briefly describe your feedback"
+                        maxlength="150"
+                        required
+                    >
+                </div>
+
+                <div class="field full-width">
+                    <label for="message">Feedback details <span>*</span></label>
+                    <textarea
+                        id="message"
+                        name="Feedback Details"
+                        rows="7"
+                        maxlength="5000"
+                        placeholder="Please explain your feedback in as much relevant detail as possible..."
+                        required
+                    ></textarea>
+                    <div class="field-hint">Please do not include passwords or sensitive personal information.</div>
+                </div>
+            </div>
+
+            <!-- FormSubmit configuration -->
+            <input type="hidden" name="_subject" value="New CLN MPS Feedback Submission">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_cc" value="jackmcdonald5411@hotmail.com">
+
+            <!-- Spam protection honeypot -->
+            <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off">
+
+            <div class="form-footer">
+                <p>Fields marked with * are required.</p>
+                <button type="submit" id="submitButton">
+                    <span id="buttonText">Submit feedback</span>
+                    <span class="button-arrow">→</span>
+                </button>
+            </div>
+
+            <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+        </form>
+    </section>
+
+    <section class="bottom-note">
+        <div class="note-icon">!</div>
+        <div>
+            <strong>Important information</strong>
+            <p>
+                This is a fictional FiveM roleplay community portal.
+                It is not affiliated with, operated by, or endorsed by
+                the real Metropolitan Police Service.
+            </p>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-inner">
+        <div>
+            <strong>CENTRAL LONDON NETWORK</strong>
+            <p>Metropolitan Police Roleplay Community</p>
+        </div>
+        <span>COMMUNITY FEEDBACK PORTAL</span>
+    </div>
+</footer>
+
+</body>
+</html>
