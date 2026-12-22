@@ -1,26 +1,70 @@
 
-document.addEventListener("DOMContentLoaded", () => {
-    const form = document.querySelector(
-        'form[name="cln-mps-feedback"]'
-    );
+const form = document.getElementById("feedbackForm");
+const submitButton = document.getElementById("submitButton");
+const buttonText = document.getElementById("buttonText");
+const statusBox = document.getElementById("formStatus");
 
-    if (!form) return;
+const FORM_ENDPOINT =
+    "https://formsubmit.co/ajax/frmodifications36@gmail.com";
 
-    const reference = document.createElement("input");
+form.addEventListener("submit", async function (event) {
+    event.preventDefault();
 
-    reference.type = "hidden";
-    reference.name = "Submission Reference";
+    if (!form.reportValidity()) {
+        return;
+    }
 
-    const date = new Date();
-    const datePart = date.toISOString().slice(0, 10)
-        .replaceAll("-", "");
+    // Prevent accidental duplicate submissions
+    if (submitButton.disabled) {
+        return;
+    }
 
-    const randomPart = Math.random()
-        .toString(36)
-        .slice(2, 7)
-        .toUpperCase();
+    submitButton.disabled = true;
+    buttonText.textContent = "Submitting...";
+    statusBox.className = "form-status";
+    statusBox.textContent = "";
 
-    reference.value = `CLN-MPS-${datePart}-${randomPart}`;
+    try {
+        const formData = new FormData(form);
 
-    form.appendChild(reference);
+        const response = await fetch(FORM_ENDPOINT, {
+            method: "POST",
+            body: formData,
+            headers: {
+                "Accept": "application/json"
+            }
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || result.success !== "true" && result.success !== true) {
+            throw new Error(
+                result.message || "The submission could not be processed."
+            );
+        }
+
+        form.reset();
+
+        statusBox.className = "form-status success";
+        statusBox.textContent =
+            "✓ Your feedback has been submitted successfully. Thank you for contacting MPS management.";
+
+        buttonText.textContent = "Submitted";
+
+    } catch (error) {
+        console.error("Form submission error:", error);
+
+        statusBox.className = "form-status error";
+        statusBox.textContent =
+            "We couldn't confirm your submission. Please try again shortly. If the problem continues, contact community management.";
+
+        buttonText.textContent = "Try again";
+
+    } finally {
+        submitButton.disabled = false;
+
+        if (buttonText.textContent === "Submitted") {
+            buttonText.textContent = "Submit feedback";
+        }
+    }
 });
