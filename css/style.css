@@ -588,3 +588,57 @@ footer {
     }
 }
 
+/* Header logo placement */
+.topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-width: 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.header-logo {
+    display: block;
+    width: 76px;
+    height: 54px;
+    object-fit: contain;
+    flex: 0 0 auto;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.brand-text strong,
+.brand-text span {
+    display: block;
+}
+
+@media (max-width: 600px) {
+    .topbar-inner {
+        gap: 10px;
+    }
+
+    .header-logo {
+        width: 54px;
+        height: 44px;
+    }
+
+    .brand {
+        gap: 9px;
+    }
+
+    .portal-label {
+        font-size: 10px;
+    }
+}
+
