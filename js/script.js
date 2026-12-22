@@ -7,6 +7,8 @@ const statusBox = document.getElementById("formStatus");
 const FORM_ENDPOINT =
     "https://formsubmit.co/ajax/frmodifications36@gmail.com";
 
+const SECOND_EMAIL = "jackmcdonald5411@hotmail.com";
+
 form.addEventListener("submit", async function (event) {
     event.preventDefault();
 
@@ -14,7 +16,6 @@ form.addEventListener("submit", async function (event) {
         return;
     }
 
-    // Prevent accidental duplicate submissions
     if (submitButton.disabled) {
         return;
     }
@@ -27,6 +28,9 @@ form.addEventListener("submit", async function (event) {
     try {
         const formData = new FormData(form);
 
+        // Send a copy to the second email address
+        formData.set("_cc", SECOND_EMAIL);
+
         const response = await fetch(FORM_ENDPOINT, {
             method: "POST",
             body: formData,
@@ -37,7 +41,10 @@ form.addEventListener("submit", async function (event) {
 
         const result = await response.json();
 
-        if (!response.ok || result.success !== "true" && result.success !== true) {
+        if (
+            !response.ok ||
+            (result.success !== true && result.success !== "true")
+        ) {
             throw new Error(
                 result.message || "The submission could not be processed."
             );
