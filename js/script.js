@@ -7,7 +7,10 @@ const statusBox = document.getElementById("formStatus");
 const FORM_ENDPOINT =
     "https://formsubmit.co/ajax/frmodifications36@gmail.com";
 
-const SECOND_EMAIL = "jackmcdonald5411@hotmail.com";
+const EMAIL_RECIPIENTS = [
+    "jackmcdonald5411@hotmail.com",
+    "J82999596@gmail.com"
+];
 
 form.addEventListener("submit", async function (event) {
     event.preventDefault();
