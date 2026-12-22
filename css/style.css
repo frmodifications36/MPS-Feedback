@@ -501,3 +501,90 @@ footer {
         font-size: 9px;
     }
 }
+/* FIX: Prevent overlapping layout elements */
+
+* {
+    box-sizing: border-box;
+}
+
+.topbar-inner,
+.brand,
+.intro,
+.form-heading,
+.form-footer,
+.footer-inner {
+    min-width: 0;
+}
+
+.brand > div:last-child {
+    min-width: 0;
+}
+
+.brand strong,
+.brand span {
+    overflow-wrap: anywhere;
+}
+
+.hero {
+    min-width: 0;
+}
+
+.hero-content {
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+.hero-image img {
+    max-width: 100%;
+}
+
+.info-card,
+.bottom-note {
+    min-width: 0;
+}
+
+.form-section {
+    width: 100%;
+    min-width: 0;
+}
+
+.field {
+    min-width: 0;
+}
+
+.field input,
+.field select,
+.field textarea {
+    max-width: 100%;
+    min-width: 0;
+}
+
+@media (max-width: 600px) {
+    .topbar-inner {
+        flex-wrap: wrap;
+        padding: 14px 16px;
+    }
+
+    .portal-label {
+        margin-left: auto;
+    }
+
+    .hero-content {
+        padding: 24px 20px;
+    }
+
+    .hero h1 {
+        font-size: clamp(27px, 8vw, 36px);
+    }
+
+    .form-heading,
+    .form-footer,
+    .footer-inner {
+        flex-wrap: wrap;
+    }
+
+    .secure-label {
+        white-space: normal;
+    }
+}
+
