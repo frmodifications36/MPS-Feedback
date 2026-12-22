@@ -606,8 +606,8 @@ footer {
 
 .header-logo {
     display: block;
-    width: 76px;
-    height: 54px;
+    width: 42px;
+    height: 36px;
     object-fit: contain;
     flex: 0 0 auto;
 }
