@@ -1,18 +1,66 @@
 
+/* ==================================
+   CHRISTMAS SNOW EFFECT
+================================== */
+
+const snowContainer = document.querySelector(".snow-container");
+
+const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+function createSnow() {
+
+    if (prefersReducedMotion || !snowContainer) {
+        return;
+    }
+
+    const snowCount = window.innerWidth < 600 ? 22 : 45;
+
+    for (let i = 0; i < snowCount; i++) {
+
+        const snowflake = document.createElement("span");
+
+        snowflake.className = "snowflake";
+        snowflake.textContent = Math.random() > 0.5 ? "❄" : "·";
+
+        const size = Math.random() * 11 + 7;
+        const duration = Math.random() * 12 + 10;
+        const delay = Math.random() * -20;
+
+        snowflake.style.left = Math.random() * 100 + "%";
+        snowflake.style.fontSize = size + "px";
+        snowflake.style.animationDuration = duration + "s";
+        snowflake.style.animationDelay = delay + "s";
+
+        snowContainer.appendChild(snowflake);
+
+    }
+
+}
+
+createSnow();
+
+
+/* ==================================
+   FEEDBACK FORM
+================================== */
+
 const form = document.getElementById("feedbackForm");
+
 const submitButton = document.getElementById("submitButton");
+
 const buttonText = document.getElementById("buttonText");
+
 const statusBox = document.getElementById("formStatus");
+
 
 const FORM_ENDPOINT =
     "https://formsubmit.co/ajax/frmodifications36@gmail.com";
 
-const EMAIL_RECIPIENTS = [
-    "jackmcdonald5411@hotmail.com",
-    "J82999596@gmail.com"
-];
 
-form.addEventListener("submit", async function (event) {
+form.addEventListener("submit", async function(event) {
+
     event.preventDefault();
 
     if (!form.reportValidity()) {
@@ -23,16 +71,24 @@ form.addEventListener("submit", async function (event) {
         return;
     }
 
+    const honeypot = form.querySelector('[name="_honey"]');
+
+    if (honeypot && honeypot.value.trim() !== "") {
+        return;
+    }
+
     submitButton.disabled = true;
+
     buttonText.textContent = "Submitting...";
+
     statusBox.className = "form-status";
+
     statusBox.textContent = "";
 
-    try {
-        const formData = new FormData(form);
 
-        // Send a copy to the second email address
-        formData.set("_cc", SECOND_EMAIL);
+    try {
+
+        const formData = new FormData(form);
 
         const response = await fetch(FORM_ENDPOINT, {
             method: "POST",
@@ -49,32 +105,42 @@ form.addEventListener("submit", async function (event) {
             (result.success !== true && result.success !== "true")
         ) {
             throw new Error(
-                result.message || "The submission could not be processed."
+                result.message || "Submission could not be processed."
             );
         }
 
         form.reset();
 
         statusBox.className = "form-status success";
+
         statusBox.textContent =
             "✓ Your feedback has been submitted successfully. Thank you for contacting MPS management.";
 
         buttonText.textContent = "Submitted";
 
-    } catch (error) {
+    }
+
+    catch(error) {
+
         console.error("Form submission error:", error);
 
         statusBox.className = "form-status error";
+
         statusBox.textContent =
-            "We couldn't confirm your submission. Please try again shortly. If the problem continues, contact community management.";
+            "We couldn't confirm your submission. Please try again shortly.";
 
         buttonText.textContent = "Try again";
 
-    } finally {
+    }
+
+    finally {
+
         submitButton.disabled = false;
 
         if (buttonText.textContent === "Submitted") {
             buttonText.textContent = "Submit feedback";
         }
+
     }
+
 });
