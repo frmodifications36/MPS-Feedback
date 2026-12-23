@@ -1,16 +1,29 @@
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
 
+/* =====================================
+   CENTRAL LONDON NETWORK
+   BLUE WINTER THEME
+===================================== */
+
 :root {
-    --blue: #173b63;
-    --blue-dark: #102d4c;
-    --blue-light: #285783;
-    --background: #f3f5f7;
+    --blue-dark: #102b49;
+    --blue: #173d65;
+    --blue-mid: #245681;
+    --blue-light: #dce8f2;
+    --blue-pale: #edf3f8;
+
+    --background: #f2f4f7;
     --white: #ffffff;
-    --text: #263442;
-    --muted: #687786;
+
+    --text: #273747;
+    --muted: #687887;
     --border: #dce2e8;
 }
+
+/* =====================================
+   RESET AND GENERAL
+===================================== */
 
 * {
     box-sizing: border-box;
@@ -31,7 +44,13 @@ body {
     overflow-x: hidden;
 }
 
-/* SNOW */
+a {
+    color: inherit;
+}
+
+/* =====================================
+   SNOW
+===================================== */
 
 .snow-container {
     position: fixed;
@@ -44,38 +63,41 @@ body {
 .snowflake {
     position: absolute;
     top: -20px;
-    color: #8ba8c4;
+    color: #ffffff;
     opacity: 0;
     user-select: none;
+    text-shadow: 0 1px 3px rgba(16, 43, 73, 0.2);
     animation: snowfall linear infinite;
 }
 
 @keyframes snowfall {
     0% {
-        transform: translate3d(0, -20px, 0);
+        transform: translate3d(0, -20px, 0) rotate(0deg);
         opacity: 0;
     }
 
     10% {
-        opacity: 0.45;
+        opacity: 0.7;
     }
 
     90% {
-        opacity: 0.35;
+        opacity: 0.55;
     }
 
     100% {
-        transform: translate3d(25px, 110vh, 0);
+        transform: translate3d(30px, 110vh, 0) rotate(180deg);
         opacity: 0;
     }
 }
 
-/* HEADER */
+/* =====================================
+   HEADER
+===================================== */
 
 .topbar {
-    background: var(--blue);
-    color: white;
-    border-bottom: 3px solid var(--blue-light);
+    background: var(--blue-dark);
+    color: var(--white);
+    border-bottom: 3px solid var(--blue-mid);
     position: relative;
     z-index: 2;
 }
@@ -85,9 +107,10 @@ body {
     min-height: 85px;
     margin: auto;
     padding: 10px 24px;
+
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     gap: 20px;
 }
 
@@ -96,7 +119,8 @@ body {
     align-items: center;
     gap: 12px;
     text-decoration: none;
-    color: white;
+    color: var(--white);
+    min-width: 0;
 }
 
 .header-logo {
@@ -113,11 +137,12 @@ body {
 
 .brand-text strong {
     font-size: 12px;
-    letter-spacing: 1.2px;
+    letter-spacing: 1.3px;
+    font-weight: 800;
 }
 
 .brand-text span {
-    color: #c5d6e7;
+    color: #c4d7e9;
     font-size: 9px;
     letter-spacing: 1.3px;
 }
@@ -126,20 +151,23 @@ body {
     display: flex;
     align-items: center;
     gap: 9px;
+
+    color: #d7e3ed;
     font-size: 10px;
     font-weight: 700;
-    letter-spacing: 1px;
-    color: #dce6ef;
+    letter-spacing: 1.2px;
 }
 
 .status-dot {
     width: 7px;
     height: 7px;
-    background: #8dbb9a;
+    background: #8dbba0;
     border-radius: 50%;
 }
 
-/* MAIN */
+/* =====================================
+   MAIN
+===================================== */
 
 main {
     max-width: 1180px;
@@ -149,39 +177,56 @@ main {
     z-index: 1;
 }
 
-/* HERO */
+/* =====================================
+   HERO
+===================================== */
 
 .hero {
-    min-height: 340px;
+    position: relative;
+    min-height: 355px;
+
     display: grid;
-    grid-template-columns: 1.35fr 0.65fr;
+    grid-template-columns: 1.25fr 0.75fr;
+    align-items: stretch;
+
+    overflow: hidden;
+
     background: var(--blue-dark);
-    color: white;
-    border: 1px solid #254969;
+    color: var(--white);
+
+    border: 1px solid #244b70;
 }
 
 .hero-content {
-    padding: 55px 50px;
+    padding: 52px 50px;
+    position: relative;
+    z-index: 1;
 }
 
 .eyebrow {
-    color: #b8cce0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #b9cee1;
     font-size: 10px;
     font-weight: 700;
-    letter-spacing: 1.8px;
+    letter-spacing: 2px;
 }
 
 .hero h1 {
     font-family: 'Playfair Display', serif;
-    font-size: clamp(38px, 5vw, 54px);
-    line-height: 1.2;
+    font-size: clamp(40px, 5vw, 58px);
+    line-height: 1.15;
     font-weight: 500;
-    margin: 18px 0;
+    letter-spacing: -1px;
+
+    margin: 20px 0 16px;
 }
 
 .hero-content > p {
-    max-width: 510px;
-    color: #d2dce6;
+    max-width: 480px;
+    color: #d0dce7;
     font-size: 13px;
     line-height: 1.9;
 }
@@ -189,84 +234,161 @@ main {
 .hero-button {
     display: inline-flex;
     align-items: center;
-    gap: 25px;
-    margin-top: 25px;
-    padding: 12px 18px;
-    background: #ffffff;
-    color: var(--blue);
+    justify-content: space-between;
+    gap: 30px;
+
+    margin-top: 26px;
+    padding: 13px 19px;
+
+    background: var(--white);
+    color: var(--blue-dark);
+
     text-decoration: none;
     font-size: 12px;
     font-weight: 700;
+
     transition: background 0.2s ease;
 }
 
 .hero-button:hover {
-    background: #dce8f3;
+    background: #dce8f2;
 }
 
 .hero-button span {
     font-size: 17px;
 }
 
+.hero-caption {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 32px;
+
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: #b8c9d8;
+}
+
+.caption-line {
+    width: 32px;
+    height: 1px;
+    background: #91b1ce;
+}
+
+.hero-decoration {
+    position: absolute;
+    top: 22px;
+    right: 28px;
+
+    color: #b9cee1;
+    font-size: 23px;
+    opacity: 0.6;
+}
+
+/* =====================================
+   HERO SIDE / WINTER CARD
+===================================== */
+
 .hero-side {
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-direction: column;
+
     padding: 30px;
-    background: #1b456f;
+
+    background: var(--blue);
     border-left: 1px solid rgba(255,255,255,0.12);
 }
 
-.hero-side-inner {
+.winter-card {
     width: 100%;
-    border-left: 2px solid #a8c1d9;
-    padding: 8px 0 8px 22px;
+    max-width: 270px;
+    min-height: 220px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    position: relative;
+
+    border: 1px solid rgba(210, 228, 244, 0.35);
+    background: rgba(255,255,255,0.045);
 }
 
-.side-heading {
+.winter-icon {
+    color: #d6e5f2;
+    font-size: 29px;
+    margin-bottom: 10px;
+}
+
+.winter-small {
     font-size: 9px;
-    letter-spacing: 1.5px;
+    letter-spacing: 2.5px;
     color: #c5d7e8;
-    font-weight: 700;
 }
 
-.hero-side h2 {
+.winter-card strong {
     font-family: 'Playfair Display', serif;
+    font-size: 30px;
     font-weight: 500;
-    font-size: 27px;
-    line-height: 1.35;
-    margin: 13px 0;
+    color: white;
+    margin-top: 5px;
 }
 
-.hero-side p {
-    font-size: 10px;
-    color: #c5d7e8;
+.winter-script {
+    color: #c9dceb;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 14px;
 }
 
-/* INTRO */
+.winter-stars {
+    margin-top: 18px;
+    color: #d0e1ef;
+    font-size: 12px;
+}
+
+.hero-side-note {
+    margin-top: 15px;
+    text-align: center;
+
+    font-size: 8px;
+    line-height: 1.9;
+    letter-spacing: 1.7px;
+    color: #c3d3e1;
+}
+
+/* =====================================
+   INTRODUCTION
+===================================== */
 
 .intro {
     display: grid;
     grid-template-columns: 1.4fr 1fr;
     gap: 45px;
     align-items: center;
-    padding: 55px 8px;
+
+    padding: 58px 8px 52px;
 }
 
 .section-tag {
     font-size: 9px;
-    letter-spacing: 1.6px;
+    letter-spacing: 1.7px;
     font-weight: 800;
-    color: var(--blue-light);
+    color: var(--blue-mid);
 }
 
 .intro h2,
 .form-heading h2 {
     font-family: 'Playfair Display', serif;
-    font-size: 30px;
+    font-size: 32px;
     font-weight: 500;
     color: var(--blue-dark);
-    margin: 7px 0 12px;
+
+    margin: 8px 0 12px;
 }
 
 .intro-copy > p {
@@ -277,9 +399,17 @@ main {
 }
 
 .info-card {
-    background: #e8edf2;
-    border-left: 3px solid var(--blue-light);
-    padding: 21px;
+    background: var(--blue-pale);
+    border-left: 3px solid var(--blue-mid);
+    padding: 22px;
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.info-icon {
+    font-size: 21px;
+    color: var(--blue-mid);
 }
 
 .info-card strong {
@@ -290,22 +420,30 @@ main {
 .info-card p {
     font-size: 11px;
     line-height: 1.8;
-    margin-top: 6px;
+    margin-top: 5px;
     color: var(--muted);
 }
 
-/* FORM */
+/* =====================================
+   FORM SECTION
+===================================== */
 
 .form-section {
     background: var(--white);
     border: 1px solid var(--border);
-    padding: 40px;
+    padding: 42px;
+    box-shadow: 0 4px 15px rgba(16, 43, 73, 0.035);
 }
 
 .form-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
     border-bottom: 1px solid var(--border);
-    padding-bottom: 25px;
-    margin-bottom: 28px;
+    padding-bottom: 27px;
+    margin-bottom: 30px;
 }
 
 .form-heading h2 {
@@ -317,16 +455,35 @@ main {
     font-size: 12px;
 }
 
+.form-season {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    background: var(--blue-pale);
+    color: var(--blue);
+    padding: 9px 13px;
+
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.form-season span {
+    font-size: 17px;
+}
+
 .form-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 23px 22px;
+    gap: 24px 22px;
 }
 
 .field {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 9px;
     min-width: 0;
 }
 
@@ -340,9 +497,8 @@ main {
     color: var(--blue-dark);
 }
 
-.field label span,
-.required-note span {
-    color: #b33c3c;
+.field label span {
+    color: #c04444;
 }
 
 .field input,
@@ -350,37 +506,41 @@ main {
 .field textarea {
     width: 100%;
     min-width: 0;
+
     background: #ffffff;
-    border: 1px solid #cfd8e1;
+    border: 1px solid #d1dbe4;
     border-radius: 2px;
-    padding: 13px;
+
+    padding: 14px;
+
     color: var(--text);
     font-family: inherit;
     font-size: 12px;
+
     outline: none;
     transition: border-color 0.2s ease;
 }
 
 .field input,
 .field select {
-    min-height: 47px;
+    min-height: 49px;
 }
 
 .field textarea {
-    min-height: 155px;
+    min-height: 160px;
     resize: vertical;
 }
 
 .field input:focus,
 .field select:focus,
 .field textarea:focus {
-    border-color: var(--blue-light);
-    box-shadow: 0 0 0 2px rgba(40, 87, 131, 0.1);
+    border-color: var(--blue-mid);
+    box-shadow: 0 0 0 3px rgba(36, 86, 129, 0.09);
 }
 
 .field input::placeholder,
 .field textarea::placeholder {
-    color: #9ba6b0;
+    color: #9aa7b3;
 }
 
 .field-hint {
@@ -388,12 +548,15 @@ main {
     color: var(--muted);
 }
 
-/* FORM FOOTER */
+/* =====================================
+   FORM FOOTER
+===================================== */
 
 .form-footer {
     border-top: 1px solid var(--border);
-    margin-top: 28px;
-    padding-top: 23px;
+    margin-top: 30px;
+    padding-top: 25px;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -405,23 +568,31 @@ main {
     font-size: 11px;
 }
 
+.required-note span {
+    color: #c04444;
+}
+
 .form-footer button {
     display: flex;
     align-items: center;
-    gap: 28px;
+    gap: 30px;
+
     border: none;
     background: var(--blue);
     color: white;
-    padding: 14px 20px;
+
+    padding: 15px 21px;
+
     font-family: inherit;
     font-size: 12px;
     font-weight: 700;
+
     cursor: pointer;
     transition: background 0.2s ease;
 }
 
 .form-footer button:hover {
-    background: var(--blue-light);
+    background: var(--blue-mid);
 }
 
 .form-footer button:disabled {
@@ -435,8 +606,8 @@ main {
 
 .form-status {
     display: none;
-    margin-top: 20px;
-    padding: 14px;
+    margin-top: 22px;
+    padding: 15px;
     font-size: 12px;
 }
 
@@ -460,27 +631,35 @@ main {
     opacity: 0 !important;
 }
 
-/* IMPORTANT NOTE */
+/* =====================================
+   IMPORTANT INFORMATION
+===================================== */
 
 .bottom-note {
-    margin-top: 25px;
+    margin-top: 28px;
+
     display: flex;
-    gap: 13px;
+    gap: 14px;
     align-items: flex-start;
-    padding: 19px;
-    background: #e8edf2;
-    border: 1px solid #d8e0e8;
+
+    padding: 20px;
+
+    background: var(--blue-pale);
+    border: 1px solid var(--border);
 }
 
 .note-icon {
     display: grid;
     place-items: center;
-    min-width: 24px;
-    width: 24px;
-    height: 24px;
+
+    min-width: 25px;
+    width: 25px;
+    height: 25px;
+
     border-radius: 50%;
-    background: #d4e0eb;
+    background: #d5e3ef;
     color: var(--blue);
+
     font-weight: 800;
     font-size: 12px;
 }
@@ -496,18 +675,21 @@ main {
     margin-top: 4px;
 }
 
-/* FOOTER */
+/* =====================================
+   FOOTER
+===================================== */
 
 footer {
     background: var(--blue-dark);
+    border-top: 3px solid var(--blue-mid);
     color: white;
-    border-top: 3px solid var(--blue-light);
 }
 
 .footer-inner {
     max-width: 1180px;
     margin: auto;
-    padding: 27px 24px;
+    padding: 30px 24px;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -516,11 +698,11 @@ footer {
 
 .footer-brand strong {
     font-size: 11px;
-    letter-spacing: 1.3px;
+    letter-spacing: 1.5px;
 }
 
 .footer-brand p {
-    color: #b9c9d8;
+    color: #c1d1df;
     font-size: 10px;
     margin-top: 4px;
 }
@@ -529,18 +711,25 @@ footer {
     display: flex;
     flex-direction: column;
     text-align: right;
-    gap: 4px;
+    gap: 5px;
 }
 
 .footer-right span {
     font-size: 9px;
-    letter-spacing: 1px;
-    color: #c5d4e2;
+    letter-spacing: 1.2px;
+    color: #c5d6e5;
 }
 
-/* TABLET */
+.footer-right .footer-season {
+    color: #c5d6e5;
+}
+
+/* =====================================
+   TABLET
+===================================== */
 
 @media (max-width: 760px) {
+
     main {
         padding: 22px 15px 45px;
     }
@@ -550,7 +739,7 @@ footer {
     }
 
     .hero-content {
-        padding: 38px 28px;
+        padding: 38px 28px 25px;
     }
 
     .hero-side {
@@ -559,9 +748,13 @@ footer {
         border-top: 1px solid rgba(255,255,255,0.12);
     }
 
+    .winter-card {
+        min-height: 190px;
+    }
+
     .intro {
         grid-template-columns: 1fr;
-        padding: 42px 3px;
+        padding: 45px 3px;
         gap: 22px;
     }
 
@@ -578,18 +771,21 @@ footer {
     }
 }
 
-/* MOBILE */
+/* =====================================
+   MOBILE
+===================================== */
 
 @media (max-width: 600px) {
+
     .topbar-inner {
-        padding: 10px 14px;
+        padding: 12px 14px;
         flex-wrap: wrap;
-        gap: 8px;
+        gap: 10px;
     }
 
     .header-logo {
         width: 75px;
-        height: 60px;
+        height: 65px;
     }
 
     .brand {
@@ -611,24 +807,29 @@ footer {
     }
 
     .hero-content {
-        padding: 32px 21px;
+        padding: 32px 21px 23px;
     }
 
     .hero h1 {
-        font-size: 40px;
+        font-size: 42px;
     }
 
     .hero-side {
-        padding: 23px 21px;
+        padding: 20px;
     }
 
     .intro h2,
     .form-heading h2 {
-        font-size: 27px;
+        font-size: 28px;
+    }
+
+    .form-heading {
+        align-items: flex-start;
+        flex-direction: column;
     }
 
     .form-section {
-        padding: 24px 16px;
+        padding: 25px 16px;
     }
 
     .form-footer {
@@ -650,9 +851,12 @@ footer {
     }
 }
 
-/* ACCESSIBILITY */
+/* =====================================
+   ACCESSIBILITY
+===================================== */
 
 @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {
@@ -662,49 +866,3 @@ footer {
         transition-duration: 0.01ms !important;
     }
 }
-
-
-/* REMOVE ALL OLD GOLD / YELLOW ACCENTS */
-
-:root {
-    --gold: #285783;
-    --gold-light: #c5d8eb;
-    --burgundy: #285783;
-    --green: #173b63;
-    --green-light: #1b456f;
-    --green-soft: #285783;
-    --cream: #f3f5f7;
-}
-
-.hero {
-    background: #102d4c !important;
-    border-color: #285783 !important;
-}
-
-.hero-decoration,
-.winter-icon,
-.winter-stars,
-.winter-script,
-.form-season,
-.footer-season {
-    color: #c5d8eb !important;
-}
-
-.topbar,
-footer {
-    border-color: #285783 !important;
-}
-
-.hero-button {
-    background: #ffffff !important;
-    color: #173b63 !important;
-}
-
-.form-footer button {
-    background: #173b63 !important;
-}
-
-.form-footer button:hover {
-    background: #285783 !important;
-}
-
