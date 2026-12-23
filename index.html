@@ -4,15 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#10271f">
-
+    <meta name="theme-color" content="#173b63">
     <meta name="description" content="Central London Network MPS community feedback portal.">
 
     <title>MPS Feedback Portal | Central London Network</title>
 
     <link rel="icon" type="image/png" href="assets/mps-favicon.png">
     <link rel="stylesheet" href="./css/style.css">
-
     <script src="./js/script.js" defer></script>
 </head>
 
@@ -22,13 +20,10 @@
 
 <header class="topbar">
     <div class="topbar-inner">
-
         <a href="#" class="brand">
-            <img
-                src="assets/metropolitan-police-banner.webp"
-                alt="Metropolitan Police"
-                class="header-logo"
-            >
+            <img src="assets/metropolitan-police-banner.webp"
+                 alt="Metropolitan Police"
+                 class="header-logo">
 
             <div class="brand-text">
                 <strong>METROPOLITAN POLICE</strong>
@@ -40,179 +35,102 @@
             <span class="status-dot"></span>
             COMMUNITY FEEDBACK
         </div>
-
     </div>
 </header>
 
 <main>
 
     <section class="hero">
-
-        <div class="hero-decoration">✦</div>
-
         <div class="hero-content">
+            <span class="eyebrow">CENTRAL LONDON NETWORK</span>
 
-            <div class="eyebrow">
-                <span>✧</span>
-                CENTRAL LONDON NETWORK
-                <span>✧</span>
-            </div>
-
-            <h1>
-                Your voice.<br>
-                Our community.
-            </h1>
+            <h1>Your voice matters.</h1>
 
             <p>
-                A better community starts with listening.
-                Share your experiences, suggestions and concerns
-                with the MPS management team.
+                We welcome feedback from members of our community.
+                Whether you have a suggestion, compliment or concern,
+                this is the place to share it with the management team.
             </p>
 
             <a href="#feedback-form" class="hero-button">
-                Share your feedback
-                <span>↗</span>
+                Submit feedback <span>→</span>
             </a>
-
-            <div class="hero-caption">
-                <span class="caption-line"></span>
-                HELPING OUR COMMUNITY GROW
-            </div>
-
         </div>
 
         <div class="hero-side">
-
-            <div class="winter-card">
-                <span class="winter-icon">❄</span>
-                <span class="winter-small">A SEASON OF</span>
-                <strong>Community</strong>
-                <span class="winter-script">and togetherness</span>
-                <span class="winter-stars">✧ &nbsp; ✦ &nbsp; ✧</span>
+            <div class="hero-side-inner">
+                <span class="side-heading">CENTRAL LONDON NETWORK</span>
+                <h2>Community<br>Feedback Portal</h2>
+                <p>Metropolitan Police Roleplay Community</p>
             </div>
-
-            <div class="hero-side-note">
-                CENTRAL LONDON NETWORK<br>
-                COMMUNITY SERVICES
-            </div>
-
         </div>
-
     </section>
 
-
     <section class="intro">
-
         <div class="intro-copy">
-
-            <span class="section-tag">A MESSAGE FROM MANAGEMENT</span>
-
-            <h2>Every voice matters.</h2>
+            <span class="section-tag">WELCOME</span>
+            <h2>About this portal</h2>
 
             <p>
                 This portal provides members of the Central London
-                Network community with a place to share their
-                experiences and help us improve.
+                Network community with a way to share their experiences
+                and help us improve.
 
-                Whether you have a suggestion, a compliment or
-                a concern, your feedback is welcome.
+                Whether you wish to recognise a member of staff,
+                raise a concern or suggest an improvement, your
+                feedback is welcome.
             </p>
-
         </div>
 
-        <div class="info-card">
-
-            <div class="info-icon">✧</div>
-
-            <div>
-                <strong>Before submitting</strong>
-
-                <p>
-                    Please provide accurate information and
-                    include any relevant context. Keep submissions
-                    respectful and constructive.
-                </p>
-            </div>
-
-        </div>
-
+        <aside class="info-card">
+            <strong>Before submitting</strong>
+            <p>
+                Please provide accurate information and include
+                any relevant context. Keep submissions respectful
+                and constructive.
+            </p>
+        </aside>
     </section>
-
 
     <section class="form-section" id="feedback-form">
 
         <div class="form-heading">
-
             <div>
                 <span class="section-tag">COMMUNITY SERVICES</span>
-
-                <h2>Send us a message.</h2>
-
-                <p>
-                    Complete the form below to share your
-                    feedback with management.
-                </p>
+                <h2>Submit your feedback</h2>
+                <p>Complete the fields below to contact management.</p>
             </div>
-
-            <div class="form-season">
-                <span>❄</span>
-                WINTER EDITION
-            </div>
-
         </div>
-
 
         <form id="feedbackForm">
 
             <div class="form-grid">
 
                 <div class="field">
-
-                    <label for="name">
-                        Name / Callsign <span>*</span>
-                    </label>
-
+                    <label for="name">Name / Callsign <span>*</span></label>
                     <input
                         type="text"
                         id="name"
                         name="Name / Callsign"
                         placeholder="Enter your name or callsign"
                         maxlength="100"
-                        required
-                    >
-
+                        required>
                 </div>
 
-
                 <div class="field">
-
-                    <label for="email">
-                        Email address <span>*</span>
-                    </label>
-
+                    <label for="email">Email address <span>*</span></label>
                     <input
                         type="email"
                         id="email"
                         name="Email Address"
                         placeholder="you@example.com"
                         maxlength="150"
-                        required
-                    >
-
+                        required>
                 </div>
 
-
                 <div class="field full-width">
-
-                    <label for="category">
-                        Feedback category <span>*</span>
-                    </label>
-
-                    <select
-                        id="category"
-                        name="Feedback Category"
-                        required
-                    >
+                    <label for="category">Feedback category <span>*</span></label>
+                    <select id="category" name="Feedback Category" required>
                         <option value="">Choose a category</option>
                         <option>General MPS Feedback</option>
                         <option>Officer Compliment</option>
@@ -224,143 +142,88 @@
                         <option>Operational Feedback</option>
                         <option>Suggestions for Improvement</option>
                     </select>
-
                 </div>
 
-
                 <div class="field full-width">
-
-                    <label for="subject">
-                        Subject <span>*</span>
-                    </label>
-
+                    <label for="subject">Subject <span>*</span></label>
                     <input
                         type="text"
                         id="subject"
                         name="Subject"
                         placeholder="What is your feedback about?"
                         maxlength="150"
-                        required
-                    >
-
+                        required>
                 </div>
 
-
                 <div class="field full-width">
-
-                    <label for="message">
-                        Feedback details <span>*</span>
-                    </label>
-
+                    <label for="message">Feedback details <span>*</span></label>
                     <textarea
                         id="message"
                         name="Feedback Details"
                         rows="7"
                         maxlength="5000"
                         placeholder="Tell us more about your experience..."
-                        required
-                    ></textarea>
+                        required></textarea>
 
                     <div class="field-hint">
                         Please avoid including passwords or sensitive personal information.
                     </div>
-
                 </div>
 
             </div>
 
+            <input type="hidden" name="_subject"
+                   value="New CLN MPS Feedback Submission">
 
-            <input
-                type="hidden"
-                name="_subject"
-                value="New CLN MPS Feedback Submission"
-            >
+            <input type="hidden" name="_template" value="table">
 
-            <input
-                type="hidden"
-                name="_template"
-                value="table"
-            >
+            <input type="hidden" name="_cc"
+                   value="jackmcdonald5411@hotmail.com,J82999596@gmail.com">
 
-            <input
-                type="hidden"
-                name="_cc"
-                value="jackmcdonald5411@hotmail.com,J82999596@gmail.com"
-            >
-
-            <input
-                type="text"
-                name="_honey"
-                class="honeypot"
-                tabindex="-1"
-                autocomplete="off"
-            >
-
+            <input type="text" name="_honey" class="honeypot"
+                   tabindex="-1" autocomplete="off">
 
             <div class="form-footer">
-
-                <div class="required-note">
-                    <span>*</span> Required fields
-                </div>
+                <span class="required-note"><span>*</span> Required fields</span>
 
                 <button type="submit" id="submitButton">
-
                     <span id="buttonText">Submit feedback</span>
-
-                    <span class="button-arrow">↗</span>
-
+                    <span class="button-arrow">→</span>
                 </button>
-
             </div>
 
-
-            <div
-                id="formStatus"
-                class="form-status"
-                role="status"
-                aria-live="polite"
-            ></div>
+            <div id="formStatus" class="form-status"
+                 role="status" aria-live="polite"></div>
 
         </form>
-
     </section>
 
-
     <section class="bottom-note">
-
-        <div class="note-icon">!</div>
-
+        <div class="note-icon">i</div>
         <div>
             <strong>Important information</strong>
-
             <p>
                 This is a fictional FiveM roleplay community portal.
                 It is not affiliated with, operated by, or endorsed
                 by the real Metropolitan Police Service.
             </p>
         </div>
-
     </section>
 
 </main>
 
-
 <footer>
-
     <div class="footer-inner">
-
         <div class="footer-brand">
             <strong>CENTRAL LONDON NETWORK</strong>
-            <p>Metropolitan Police Service</p>
+            <p>Metropolitan Police Service Roleplay</p>
         </div>
 
         <div class="footer-right">
             <span>COMMUNITY FEEDBACK PORTAL</span>
-            <span class="footer-season">✧ WINTER EDITION ✧</span>
+            <span>WINTER EDITION</span>
         </div>
-
     </div>
-
 </footer>
 
 </body>
