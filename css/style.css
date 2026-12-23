@@ -662,3 +662,49 @@ footer {
         transition-duration: 0.01ms !important;
     }
 }
+
+
+/* REMOVE ALL OLD GOLD / YELLOW ACCENTS */
+
+:root {
+    --gold: #285783;
+    --gold-light: #c5d8eb;
+    --burgundy: #285783;
+    --green: #173b63;
+    --green-light: #1b456f;
+    --green-soft: #285783;
+    --cream: #f3f5f7;
+}
+
+.hero {
+    background: #102d4c !important;
+    border-color: #285783 !important;
+}
+
+.hero-decoration,
+.winter-icon,
+.winter-stars,
+.winter-script,
+.form-season,
+.footer-season {
+    color: #c5d8eb !important;
+}
+
+.topbar,
+footer {
+    border-color: #285783 !important;
+}
+
+.hero-button {
+    background: #ffffff !important;
+    color: #173b63 !important;
+}
+
+.form-footer button {
+    background: #173b63 !important;
+}
+
+.form-footer button:hover {
+    background: #285783 !important;
+}
+
