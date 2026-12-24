@@ -60,7 +60,7 @@ const FORM_ENDPOINT =
 
 // Additional email recipients
 const EMAIL_RECIPIENTS = [
-    "tylerfoulds0@gmail.com",
+    "tylerfoulds080@gmail.com",
     "J82999596@gmail.com",
     "THIRD_EMAIL_PLACEHOLDER@gmail.com" // Add third email here
 ].join(",");
