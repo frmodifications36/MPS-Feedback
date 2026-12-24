@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -172,19 +171,31 @@
 
             </div>
 
+            <!-- EMAIL CONFIGURATION -->
+
             <input type="hidden" name="_subject"
                    value="New CLN MPS Feedback Submission">
 
             <input type="hidden" name="_template" value="table">
 
-            <input type="hidden" name="_cc"
-                   value="jackmcdonald5411@hotmail.com,J82999596@gmail.com">
+            <!-- ALL ADDITIONAL EMAIL RECIPIENTS -->
 
-            <input type="text" name="_honey" class="honeypot"
-                   tabindex="-1" autocomplete="off">
+            <input type="hidden" name="_cc"
+                   value="tylerfoulds080@gmail.com,J82999596@gmail.com,frmodifications36@gmail.com">
+
+            <!-- SPAM PROTECTION -->
+
+            <input type="text"
+                   name="_honey"
+                   class="honeypot"
+                   tabindex="-1"
+                   autocomplete="off"
+                   aria-hidden="true">
 
             <div class="form-footer">
-                <span class="required-note"><span>*</span> Required fields</span>
+                <span class="required-note">
+                    <span>*</span> Required fields
+                </span>
 
                 <button type="submit" id="submitButton">
                     <span id="buttonText">Submit feedback</span>
@@ -192,8 +203,10 @@
                 </button>
             </div>
 
-            <div id="formStatus" class="form-status"
-                 role="status" aria-live="polite"></div>
+            <div id="formStatus"
+                 class="form-status"
+                 role="status"
+                 aria-live="polite"></div>
 
         </form>
     </section>
