@@ -58,6 +58,13 @@ const statusBox = document.getElementById("formStatus");
 const FORM_ENDPOINT =
     "https://formsubmit.co/ajax/frmodifications36@gmail.com";
 
+// Additional email recipients
+const EMAIL_RECIPIENTS = [
+    "tylerfoulds0@gmail.com",
+    "J82999596@gmail.com",
+    "THIRD_EMAIL_PLACEHOLDER@gmail.com" // Add third email here
+].join(",");
+
 
 form.addEventListener("submit", async function(event) {
 
